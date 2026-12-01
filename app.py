@@ -7,6 +7,7 @@ Files:  detectors.py (models)  docio.py (reading files, passages)  preprocess.py
         ui.py (look)  i18n.py (English/Bangla text)  pages.py (Method/Results/About)  report.py (PDF)
 """
 import json
+import os
 from pathlib import Path
 
 import gradio as gr
@@ -333,4 +334,5 @@ with gr.Blocks(title=f'{SITE["name"]}: {t(L0, "tagline")}', delete_cache=(600, 1
 
 
 if __name__ == '__main__':
-    demo.launch(theme=ui.THEME, css=ui.CSS, head=ui.HEAD, footer_links=[])
+    demo.launch(theme=ui.THEME, css=ui.CSS, head=ui.HEAD, footer_links=[],
+                inbrowser=not os.environ.get("SPACE_ID"))

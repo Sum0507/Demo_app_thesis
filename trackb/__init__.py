@@ -8,7 +8,7 @@ are loaded from models/, see detectors.py.)
 The planned method (pre-defence report, Phase 2):
   1. Gemini and ChatGPT each rewrite the text with a fixed prompt,
   2. normalized Levenshtein distance d / max(|s|, |t|) between original and rewrite, at character, word or
-     grapheme-cluster level (regex \X),
+     grapheme-cluster level (the regex module, pattern backslash-X),
   3. threshold tau = median distance on held-out human texts; d < tau -> AI.
 If the LLM is called through an API, put the key in the Space's secrets (Settings -> Variables and
 secrets), e.g. GEMINI_API_KEY, and read it with os.environ - never write a key in this file.
