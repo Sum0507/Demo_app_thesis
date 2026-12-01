@@ -1,0 +1,19 @@
+# Gradio itself is installed by Hugging Face Spaces (version set in README.md: sdk_version).
+# For a local run also: pip install gradio==6.32.0
+# scikit-learn must stay at the version the .joblib models were saved with (see tools/train_classic.py output).
+scikit-learn==1.9.1
+numpy==2.4.6
+pandas==3.1.1
+scipy==1.17.1
+joblib==1.6.0
+lime==0.2.0.1
+git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9
+# transformers (BanglaBERT etc.), CPU-only torch keeps the Space small
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+transformers==5.23.0
+# reading uploaded documents and writing the PDF report
+pypdf==7.1.1
+pymupdf==2.1
+python-docx==1.2.0
+weasyprint==70.0

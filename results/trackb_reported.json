@@ -1,0 +1,5 @@
+{"source": "Reported by the Track B team (repository Lightweight-Detector), leave-one-generator-out on the earlier 14,133-text dataset. Replace with trackb_results_v4.csv once Track B is run on the v4 folds.",
+ "models": [
+  {"name": "Contrastive BanglaBERT + paraphrase hard cases", "macro_f1": 0.965, "roc_auc": 0.994, "paraphrase_auc": null},
+  {"name": "Char-CNN from scratch", "macro_f1": 0.916, "roc_auc": 0.981, "paraphrase_auc": null}
+ ]}
