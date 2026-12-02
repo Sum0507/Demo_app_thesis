@@ -1,7 +1,8 @@
 # Copies the app to the Hugging Face Space after every push to main.
 # Needs one repository secret: HF_TOKEN (a Hugging Face write token for Sumu05).
 # upload_folder only adds/replaces files, so files that live only on the Space
-# (the BanglaBERT model.safetensors, ~440 MB) are never deleted.
+# (the BanglaBERT model.safetensors, ~440 MB) are never deleted. .gitignore is not
+# copied: the Hub skips any uploaded file that the Space's .gitignore matches (*.safetensors).
 name: Sync to Hugging Face Space
 
 on:
@@ -26,5 +27,5 @@ jobs:
           from huggingface_hub import upload_folder
           upload_folder(folder_path='.', repo_id='Sumu05/BanglaRAiDAR', repo_type='space',
                         commit_message='Sync from GitHub ${{ github.sha }}',
-                        ignore_patterns=['.git/*', '.github/*', 'tools/*', '__pycache__/*', '*/__pycache__/*', 'demo-app/*'])
+                        ignore_patterns=['.git/*', '.github/*', '.gitignore', 'tools/*', '__pycache__/*', '*/__pycache__/*', 'demo-app/*'])
           "
