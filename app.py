@@ -12,6 +12,17 @@ from pathlib import Path
 
 import gradio as gr
 
+# Free Hugging Face Gradio Spaces run on ZeroGPU, which requires at least one
+# @spaces.GPU function. The detectors run on CPU; this stub only satisfies that check.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_stub():
+        return None
+except ImportError:
+    pass
+
 import pages
 import report
 import ui

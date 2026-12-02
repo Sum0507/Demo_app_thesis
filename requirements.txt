@@ -8,9 +8,8 @@ scipy==1.17.1
 joblib==1.6.0
 lime==0.2.0.1
 git+https://github.com/csebuetnlp/normalizer@d405944dde5ceeacb7c2fd3245ae2a9dea5f35c9
-# transformers (BanglaBERT etc.), CPU-only torch keeps the Space small
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0
+# transformers (BanglaBERT etc.). torch pinned to a version ZeroGPU Spaces accept (2.8-2.13)
+torch==2.13.0
 transformers==5.23.0
 # reading uploaded documents and writing the PDF report
 pypdf==7.1.1
