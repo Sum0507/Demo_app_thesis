@@ -1,0 +1,28 @@
+# Manual check of the Hugging Face Space: runtime state, file sizes and recent logs.
+name: Space status
+on:
+  workflow_dispatch:
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q huggingface_hub
+      - name: Runtime and files
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python -c "
+          from huggingface_hub import HfApi
+          api = HfApi()
+          print('RUNTIME', api.get_space_runtime('Sumu05/BanglaRAiDAR'))
+          info = api.space_info('Sumu05/BanglaRAiDAR', files_metadata=True)
+          for s in info.siblings:
+              if s.rfilename.startswith('models/'):
+                  print('FILE', s.rfilename, s.size)
+          "
+      - name: Run logs (last lines)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          curl -sN --max-time 25 -H "Authorization: Bearer $HF_TOKEN" \
+            https://huggingface.co/api/spaces/Sumu05/BanglaRAiDAR/logs/run | grep -v '^$' | tail -60 || true
