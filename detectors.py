@@ -126,6 +126,11 @@ class TransformerDetector(Detector):
             import transformers  # noqa: F401
         except Exception as e:  # pragma: no cover
             self.error = f'torch/transformers not installed ({e.__class__.__name__})'
+        src = Path(str(source))
+        if not self.error and src.is_dir() and not any(
+                (src / w).exists() for w in ('model.safetensors', 'pytorch_model.bin')):
+            # config/tokenizer present but weights not uploaded yet: hide it instead of failing on use
+            self.error = 'model weights (model.safetensors) not found'
 
     def available(self):
         return not self.error
