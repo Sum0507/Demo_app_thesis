@@ -14,7 +14,14 @@ jobs:
           python -c "
           from huggingface_hub import HfApi
           api = HfApi()
-          print('RUNTIME', api.get_space_runtime('Sumu05/BanglaRAiDAR'))
+          print('RUNTIME', api.get_space_runtime('Sumu05/BanglaRAiDAR').stage)
+          for c in api.list_repo_commits('Sumu05/BanglaRAiDAR', repo_type='space')[:8]:
+              print('COMMIT', c.created_at, c.title)
+              try:
+                  for f in api.list_repo_tree('Sumu05/BanglaRAiDAR', repo_type='space', path_in_repo='models/banglabert', revision=c.commit_id):
+                      print('   TREE', f.path, getattr(f, 'size', ''))
+              except Exception as e:
+                  print('   TREE?', e)
           info = api.space_info('Sumu05/BanglaRAiDAR', files_metadata=True)
           for s in info.siblings:
               if s.rfilename.startswith('models/'):
