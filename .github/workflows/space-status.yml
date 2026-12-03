@@ -43,3 +43,6 @@ jobs:
               if comp.get('type')=='dropdown' and p.get('choices'):
                   print('DROPDOWN', p.get('value'), [x[0] if isinstance(x,list) else x for x in p['choices']])
           " || echo "DROPDOWN check failed"
+      - name: Comparison table on the live Results page
+        run: |
+          curl -s --max-time 60 https://sumu05-banglaraidar.hf.space/config | grep -o 'Difference on paraphrases[^<]*</b></td><td class=\\"num\\"><b>[^<]*' | head -1 || echo "TABLE check failed"
