@@ -20,10 +20,11 @@ STEPS = {
 TXT = {
  'en': dict(
   how='How it works', how_lede='Every text goes through the same four steps. The detectors only predict; nothing you submit is used for training.',
-  step='STEP', live='Live', dev='In development',
+  step='STEP', live='Live', dev='In development', tested='Tested (v3): negative',
+  c_bestp='best on paraphrases',
   ta_t='Track A: trained classifiers', ta_p='Lightweight classical models on character n-gram TF-IDF features, which run in milliseconds on a CPU, and fine-tuned Bangla and multilingual transformers.',
-  tb_t='Track B: paraphrase-aware detectors', tb_p='Built for the weak spot Track A found: AI paraphrases of human writing. <b>(1)</b> BanglaBERT trained with a contrastive objective (AI texts pulled into one group, human texts into another, across generators) plus 2,576 hard cases: human texts reworded by BanglaT5, back-translation and Gemini, labelled as AI. <b>(2)</b> A character-level CNN trained from zero, with no pretrained model (about 288K parameters, 1 MB), that runs on any CPU.',
-  rw_t='Rewrite check (RAiDAR)', rw_p='A language model rewrites the text; AI-generated text tends to change less. Edit distance at character, word and grapheme-cluster level, with two rewriters (Gemini, ChatGPT) and a threshold set on human texts.',
+  tb_t='Track B: paraphrase-aware detectors', tb_p="Built for the weak spot Track A found: AI paraphrases of human writing, where every Track A model drops to 0.39–0.64 macro-F1. The key idea is <b>hard cases</b>: about 2,570 human passages reworded by BanglaT5, back-translation and Gemini, labelled as AI and added to training (taken only from each fold's training side; Gemini rewrites are dropped when Gemini is the unseen writer). On the v4 folds this lifts paraphrase macro-F1 from 0.60 to 0.72–0.73 while the normal test stays at 0.98. A contrastive loss and a kNN memory were also tried and add nothing on top. The same hard cases train a character-level CNN from zero (about 290K parameters, 1 MB) that runs on any CPU.",
+  rw_t='Rewrite check (RAiDAR)', rw_p='A language model rewrites the text; AI text tends to change less. Tested on the earlier v3 data with Gemini as the rewriter, at character, word and grapheme level: it works only when the rewriter is also the writer (Gemini on Gemini, AUC 0.745), overall AUC is 0.553, and grapheme level is no better than character level (0.521 vs 0.523). A negative result, so it is not a live detector.',
   det='Detectors in this demo', data='Data',
   data_p='14,114 Bangla texts after cleaning: a main set of 12,180 (5,473 human-written, 6,707 AI-generated) and a separate set of 1,934 AI paraphrases of human texts, used only for testing. AI texts come from Gemini, ChatGPT, DeepSeek, Grok, Claude, Kimi, GLM, Qwen and Copilot. Human texts are mainly news writing.',
   ev='Evaluation',
@@ -31,16 +32,16 @@ TXT = {
         '<b>No near-duplicate leakage:</b> texts with TF-IDF cosine similarity of 0.80 or more are kept on the same side of every split.',
         '<b>Shortcut controls:</b> runs with digits, punctuation and newspaper names masked, and with length-matched classes.',
         '<b>Reported:</b> accuracy, macro-F1, ROC-AUC, PR-AUC, true-positive rate at 5% false-positive rate, bootstrap confidence intervals.'],
-  demo_note='Live models: the four lightweight models were retrained on the whole v4 main set; BanglaBERT is the model with Grok-4 Fast held out; the Track B models were trained by the Track B team on their data. Their behaviour can differ slightly from the per-fold numbers on the Results page.',
+  demo_note="Live models: the four lightweight models were retrained on the whole v4 main set; BanglaBERT is the model with Grok-4 Fast held out; the char-CNN is the Track B team's earlier v2 model, trained on the earlier dataset (a v4 version will replace it). Their behaviour can differ slightly from the per-fold numbers on the Results page.",
   res='Results', res_empty='The evaluation results will be published here once the final runs are complete.',
   res_lede='Mean over the five held-out generators, original (unmasked) text. Bold marks the best value in each column.',
   res_fold='Macro-F1 by held-out generator', model='Model',
-  cmp='Track A vs Track B', cmp_lede='The best trained classifiers of Track A against the Track B detectors. <b>Paraphrase AUC</b> measures how well a detector separates human articles from ChatGPT rewrites of them, a set no model was trained on (0.5 = chance).',
-  c_track='Track', c_data='Data', c_f1='Macro-F1 (unseen AI)', c_auc='ROC-AUC (unseen AI)', c_para='Paraphrase AUC',
-  c_best='best overall', c_light='best lightweight', c_diff='Difference (Track B best − Track A best)',
-  d_v4='v4 folds (14,114 texts)', d_old='earlier set (14,133 texts)', na='not reported',
-  cmp_note_rep='Track B numbers are as reported by the Track B team on the earlier 14,133-text dataset, not on the v4 folds above, so the difference is not yet a fair comparison. Track B has not reported a paraphrase result yet. Once Track B is evaluated on the same folds, this table updates on its own.',
-  cmp_note_v4='Both tracks are evaluated on the same v4 folds and paraphrase set.',
+  cmp='Track A vs Track B', cmp_lede='The exam that matters is the <b>paraphrase set</b>: human articles and ChatGPT rewrites of them, never used for training. It is scored in the fold where ChatGPT is held out, so no detector has seen ChatGPT. <b>AI caught</b> is the share of the rewrites flagged as AI.',
+  c_track='Track', c_data='Data', c_f1='Macro-F1, normal test (5 folds)', c_auc='Macro-F1, paraphrase set', c_para='AI caught, paraphrase set',
+  c_best='best overall', c_light='best lightweight', c_diff='Difference on paraphrases (Track B best − Track A best)',
+  d_v4='v4', d_old='v4 (reported)', na='not reported',
+  cmp_note_rep="Track B numbers come from the Track B team's summary of their v4 run (same folds and paraphrase set as Track A; the char-CNN rows are means of 3 seeds). They will be replaced by the per-run results once those are checked. Catching more rewrites has a cost: the hard-case models also flag 43–44% of the human originals in the paraphrase set as AI (32% without hard cases; best Track A model 27%).",
+  cmp_note_v4='Both tracks are evaluated on the same v4 folds and paraphrase set; the paraphrase columns use the fold where ChatGPT is held out.',
   about='About',
   about_p='BanglaRAiDAR is an undergraduate thesis project on detecting AI-generated Bangla text with lightweight methods. Track A evaluates trained classifiers, from lightweight TF-IDF models to fine-tuned transformers, under an evaluation designed to avoid data leakage and shortcut features. Track B proposes paraphrase-aware detectors for the case where Track A fails: AI rewrites of human writing.',
   people=[('authors', 'Authors'), ('supervisor', 'Supervisor'), ('institution', 'Institution'), ('contact', 'Contact'), ('code_url', 'Code')],
@@ -54,10 +55,11 @@ TXT = {
   cite='Cite'),
  'bn': dict(
   how='কীভাবে কাজ করে', how_lede='প্রতিটি লেখা একই চারটি ধাপের মধ্য দিয়ে যায়। ডিটেক্টরগুলো শুধু অনুমান করে; আপনার দেওয়া কোনো লেখা প্রশিক্ষণে ব্যবহৃত হয় না।',
-  step='ধাপ', live='চালু', dev='তৈরি হচ্ছে',
+  step='ধাপ', live='চালু', dev='তৈরি হচ্ছে', tested='পরীক্ষিত (v3): নেতিবাচক',
+  c_bestp='প্যারাফ্রেজে সেরা',
   ta_t='ট্র্যাক এ: প্রশিক্ষিত ক্লাসিফায়ার', ta_p='ক্যারেক্টার এন-গ্রাম TF-IDF বৈশিষ্ট্যের ওপর হালকা ক্লাসিক্যাল মডেল, যা সিপিইউতে মিলিসেকেন্ডে চলে, এবং ফাইন-টিউন করা বাংলা ও বহুভাষিক ট্রান্সফরমার।',
-  tb_t='ট্র্যাক বি: প্যারাফ্রেজ-সচেতন ডিটেক্টর', tb_p='ট্র্যাক এ-তে পাওয়া দুর্বলতার জন্য তৈরি: মানুষের লেখার এআই প্যারাফ্রেজ। <b>(১)</b> কনট্রাস্টিভ লক্ষ্যে প্রশিক্ষিত BanglaBERT (বিভিন্ন জেনারেটরের এআই লেখা এক দলে, মানুষের লেখা আরেক দলে), সঙ্গে ২,৫৭৬টি কঠিন উদাহরণ: BanglaT5, ব্যাক-ট্রান্সলেশন ও Gemini দিয়ে নতুন করে লেখা মানুষের লেখা, যেগুলোকে এআই হিসেবে চিহ্নিত করা হয়েছে। <b>(২)</b> কোনো প্রি-ট্রেইনড মডেল ছাড়া শূন্য থেকে প্রশিক্ষিত একটি ক্যারেক্টার-লেভেল CNN (প্রায় ২,৮৮,০০০ প্যারামিটার, ১ MB), যা যেকোনো সিপিইউতে চলে।',
-  rw_t='রিরাইট যাচাই (RAiDAR)', rw_p='একটি ভাষা মডেল লেখাটি নতুন করে লেখে; এআই-লিখিত লেখা সাধারণত কম বদলায়। ক্যারেক্টার, শব্দ ও গ্রাফিম-ক্লাস্টার স্তরে এডিট ডিসটেন্স, দুটি রিরাইটার (Gemini, ChatGPT), এবং মানুষের লেখা থেকে নির্ধারিত সীমা।',
+  tb_t='ট্র্যাক বি: প্যারাফ্রেজ-সচেতন ডিটেক্টর', tb_p='ট্র্যাক এ-তে পাওয়া দুর্বলতার জন্য তৈরি: মানুষের লেখার এআই প্যারাফ্রেজ, যেখানে ট্র্যাক এ-র প্রতিটি মডেলের ম্যাক্রো-F1 নেমে আসে ০.৩৯–০.৬৪-এ। মূল ভাবনা হলো <b>কঠিন উদাহরণ</b>: প্রায় ২,৫৭০টি মানুষের লেখা অংশ BanglaT5, ব্যাক-ট্রান্সলেশন ও Gemini দিয়ে নতুন করে লেখা, এআই হিসেবে চিহ্নিত করে প্রশিক্ষণে যোগ করা (প্রতিটি ফোল্ডের শুধু প্রশিক্ষণ অংশ থেকে নেওয়া; Gemini অদেখা লেখক হলে Gemini-র রিরাইট বাদ)। v4 ফোল্ডে এতে প্যারাফ্রেজের ম্যাক্রো-F1 ০.৬০ থেকে ০.৭২–০.৭৩-এ ওঠে, আর সাধারণ পরীক্ষায় থাকে ০.৯৮। কনট্রাস্টিভ লস ও kNN মেমরিও চেষ্টা করা হয়েছে, এগুলো বাড়তি কিছু যোগ করে না। একই কঠিন উদাহরণ দিয়ে শূন্য থেকে একটি ক্যারেক্টার-লেভেল CNN প্রশিক্ষিত (প্রায় ২,৯০,০০০ প্যারামিটার, ১ MB), যা যেকোনো সিপিইউতে চলে।',
+  rw_t='রিরাইট যাচাই (RAiDAR)', rw_p='একটি ভাষা মডেল লেখাটি নতুন করে লেখে; এআই-লিখিত লেখা সাধারণত কম বদলায়। আগের v3 ডেটায় Gemini-কে রিরাইটার করে ক্যারেক্টার, শব্দ ও গ্রাফিম স্তরে পরীক্ষা করা হয়েছে: এটি কাজ করে শুধু যখন রিরাইটার আর লেখক একই (Gemini-র লেখায় Gemini, AUC ০.৭৪৫); সামগ্রিক AUC ০.৫৫৩, এবং গ্রাফিম স্তর ক্যারেক্টার স্তরের চেয়ে ভালো নয় (০.৫২১ বনাম ০.৫২৩)। ফলাফল নেতিবাচক, তাই এটি চালু ডিটেক্টর নয়।',
   det='এই ডেমোর ডিটেক্টর', data='ডেটা',
   data_p='পরিষ্কারের পর ১৪,১১৪টি বাংলা লেখা: ১২,১৮০টির মূল সেট (৫,৪৭৩টি মানুষের লেখা, ৬,৭০৭টি এআই-লিখিত) এবং মানুষের লেখার ১,৯৩৪টি এআই প্যারাফ্রেজের আলাদা সেট, যা শুধু পরীক্ষায় ব্যবহৃত। এআই লেখাগুলো Gemini, ChatGPT, DeepSeek, Grok, Claude, Kimi, GLM, Qwen ও Copilot থেকে নেওয়া। মানুষের লেখাগুলো মূলত সংবাদ।',
   ev='মূল্যায়ন',
@@ -65,16 +67,16 @@ TXT = {
         '<b>প্রায়-অনুরূপ লেখার ফাঁস নেই:</b> TF-IDF কোসাইন সাদৃশ্য ০.৮০ বা তার বেশি এমন লেখাগুলো প্রতিটি বিভাজনে একই দিকে রাখা হয়।',
         '<b>শর্টকাট নিয়ন্ত্রণ:</b> সংখ্যা, যতিচিহ্ন ও পত্রিকার নাম ঢেকে, এবং দৈর্ঘ্য মিলিয়ে আলাদা পরীক্ষা।',
         '<b>যা মাপা হয়েছে:</b> অ্যাকুরেসি, ম্যাক্রো-F1, ROC-AUC, PR-AUC, ৫% ভুল-পজিটিভ হারে সত্য-পজিটিভ হার, বুটস্ট্র্যাপ কনফিডেন্স ইন্টারভাল।'],
-  demo_note='চালু মডেল: চারটি হালকা মডেল পুরো v4 মূল সেটে আবার প্রশিক্ষিত; BanglaBERT হলো Grok-4 Fast বাদ রেখে প্রশিক্ষিত মডেল; ট্র্যাক বি-র মডেলগুলো ট্র্যাক বি দল তাদের ডেটায় প্রশিক্ষণ দিয়েছে। তাই ফলাফল পাতার ফোল্ডভিত্তিক সংখ্যা থেকে আচরণ সামান্য আলাদা হতে পারে।',
+  demo_note='চালু মডেল: চারটি হালকা মডেল পুরো v4 মূল সেটে আবার প্রশিক্ষিত; BanglaBERT হলো Grok-4 Fast বাদ রেখে প্রশিক্ষিত মডেল; ক্যারেক্টার CNN হলো ট্র্যাক বি দলের আগের v2 মডেল, আগের ডেটাসেটে প্রশিক্ষিত (একটি v4 সংস্করণ এর জায়গা নেবে)। তাই ফলাফল পাতার ফোল্ডভিত্তিক সংখ্যা থেকে আচরণ সামান্য আলাদা হতে পারে।',
   res='ফলাফল', res_empty='চূড়ান্ত পরীক্ষা শেষ হলে মূল্যায়নের ফলাফল এখানে প্রকাশ করা হবে।',
   res_lede='পাঁচটি বাদ-রাখা জেনারেটরের গড়, মূল (অঢাকা) লেখা। প্রতিটি কলামের সেরা মান গাঢ় করে দেখানো।',
   res_fold='বাদ-রাখা জেনারেটর অনুযায়ী ম্যাক্রো-F1', model='মডেল',
-  cmp='ট্র্যাক এ বনাম ট্র্যাক বি', cmp_lede='ট্র্যাক এ-র সেরা প্রশিক্ষিত ক্লাসিফায়ার বনাম ট্র্যাক বি-র ডিটেক্টর। <b>প্যারাফ্রেজ AUC</b> মাপে একটি ডিটেক্টর মানুষের লেখা সংবাদ আর ChatGPT দিয়ে সেটির রিরাইট কতটা আলাদা করতে পারে; এই সেটে কোনো মডেল প্রশিক্ষিত নয় (০.৫ = আন্দাজ)।',
-  c_track='ট্র্যাক', c_data='ডেটা', c_f1='ম্যাক্রো-F1 (অদেখা এআই)', c_auc='ROC-AUC (অদেখা এআই)', c_para='প্যারাফ্রেজ AUC',
-  c_best='সামগ্রিক সেরা', c_light='সেরা হালকা মডেল', c_diff='পার্থক্য (ট্র্যাক বি সেরা − ট্র্যাক এ সেরা)',
-  d_v4='v4 ফোল্ড (১৪,১১৪টি লেখা)', d_old='আগের সেট (১৪,১৩৩টি লেখা)', na='রিপোর্ট করা হয়নি',
-  cmp_note_rep='ট্র্যাক বি-র সংখ্যাগুলো ট্র্যাক বি দলের রিপোর্ট করা, আগের ১৪,১৩৩টি লেখার ডেটাসেটে, ওপরের v4 ফোল্ডে নয়; তাই পার্থক্যটি এখনো ন্যায্য তুলনা নয়। ট্র্যাক বি এখনো প্যারাফ্রেজ ফলাফল রিপোর্ট করেনি। একই ফোল্ডে ট্র্যাক বি মূল্যায়িত হলে এই টেবিল নিজে থেকেই হালনাগাদ হবে।',
-  cmp_note_v4='দুই ট্র্যাকই একই v4 ফোল্ড ও প্যারাফ্রেজ সেটে মূল্যায়িত।',
+  cmp='ট্র্যাক এ বনাম ট্র্যাক বি', cmp_lede='আসল পরীক্ষা হলো <b>প্যারাফ্রেজ সেট</b>: মানুষের লেখা সংবাদ আর ChatGPT দিয়ে সেগুলোর রিরাইট, যা কখনো প্রশিক্ষণে ব্যবহৃত হয়নি। এটি মাপা হয় সেই ফোল্ডে যেখানে ChatGPT বাদ রাখা, তাই কোনো ডিটেক্টর ChatGPT দেখেনি। <b>ধরা পড়া এআই</b> মানে রিরাইটগুলোর কত অংশ এআই হিসেবে চিহ্নিত হয়েছে।',
+  c_track='ট্র্যাক', c_data='ডেটা', c_f1='ম্যাক্রো-F1, সাধারণ পরীক্ষা (৫ ফোল্ড)', c_auc='ম্যাক্রো-F1, প্যারাফ্রেজ সেট', c_para='ধরা পড়া এআই, প্যারাফ্রেজ সেট',
+  c_best='সামগ্রিক সেরা', c_light='সেরা হালকা মডেল', c_diff='প্যারাফ্রেজে পার্থক্য (ট্র্যাক বি সেরা − ট্র্যাক এ সেরা)',
+  d_v4='v4', d_old='v4 (রিপোর্টকৃত)', na='রিপোর্ট করা হয়নি',
+  cmp_note_rep='ট্র্যাক বি-র সংখ্যাগুলো ট্র্যাক বি দলের v4 রানের সারাংশ থেকে নেওয়া (ট্র্যাক এ-র মতোই একই ফোল্ড ও প্যারাফ্রেজ সেট; CNN-এর সারিগুলো ৩টি সিডের গড়)। প্রতিটি রানের ফলাফল যাচাই হলে এগুলো বদলে দেওয়া হবে। বেশি রিরাইট ধরার একটি মূল্য আছে: কঠিন উদাহরণে প্রশিক্ষিত মডেলগুলো প্যারাফ্রেজ সেটের মানুষের মূল লেখার ৪৩–৪৪%-কেও এআই বলে চিহ্নিত করে (কঠিন উদাহরণ ছাড়া ৩২%; ট্র্যাক এ-র সেরা মডেল ২৭%)।',
+  cmp_note_v4='দুই ট্র্যাকই একই v4 ফোল্ড ও প্যারাফ্রেজ সেটে মূল্যায়িত; প্যারাফ্রেজের কলামগুলো সেই ফোল্ডের, যেখানে ChatGPT বাদ রাখা।',
   about='পরিচিতি',
   about_p='BanglaRAiDAR হালকা পদ্ধতিতে এআই-লিখিত বাংলা লেখা শনাক্ত করার একটি স্নাতক থিসিস প্রকল্প। ডেটা ফাঁস ও শর্টকাট বৈশিষ্ট্য এড়ানোর মতো করে সাজানো মূল্যায়নে ট্র্যাক এ হালকা TF-IDF মডেল থেকে ফাইন-টিউন করা ট্রান্সফরমার পর্যন্ত প্রশিক্ষিত ক্লাসিফায়ার মূল্যায়ন করে। ট্র্যাক বি সেই জায়গার জন্য প্যারাফ্রেজ-সচেতন ডিটেক্টর প্রস্তাব করে যেখানে ট্র্যাক এ ব্যর্থ হয়: মানুষের লেখার এআই রিরাইট।',
   people=[('authors', 'লেখক'), ('supervisor', 'তত্ত্বাবধায়ক'), ('institution', 'প্রতিষ্ঠান'), ('contact', 'যোগাযোগ'), ('code_url', 'কোড')],
@@ -103,7 +105,7 @@ def method_page(lang, detectors, has_track_b, has_rewrite=False):
 <div class="rd-cards">
  <div class="rd-card2"><h3>{x['ta_t']} <span class="rd-status on">{x['live']}</span></h3><p>{x['ta_p']}</p></div>
  <div class="rd-card2"><h3>{x['tb_t']} {st(has_track_b)}</h3><p>{x['tb_p']}</p></div>
- <div class="rd-card2"><h3>{x['rw_t']} {st(has_rewrite)}</h3><p>{x['rw_p']}</p></div>
+ <div class="rd-card2"><h3>{x['rw_t']} {st(True) if has_rewrite else f'<span class="rd-status off">{x["tested"]}</span>'}</h3><p>{x['rw_p']}</p></div>
 </div>
 <h2>{x['det']}</h2><ul>{rows}</ul>
 <h2>{x['data']}</h2><p>{x['data_p']}</p>
@@ -126,12 +128,19 @@ def _load_results(path):
     return test, para
 
 
+def _para_fold(para):
+    """Paraphrase rows of the fold where ChatGPT (the paraphrase writer) is held out, as the Track B team reports."""
+    if 'fold' in para and (para.fold == 'ChatGPT').any():
+        return para[para.fold == 'ChatGPT']
+    return para
+
+
 def _summary(test, para):
-    s = test.groupby('model')[['macro_f1', 'roc_auc']].mean()
-    if len(para):
-        s['para_auc'] = para.groupby('model').roc_auc.mean()
-    else:
-        s['para_auc'] = float('nan')
+    """Per model: normal-test macro-F1 (mean of folds), paraphrase macro-F1 and AI caught (ChatGPT-held-out fold)."""
+    s = test.groupby('model')[['macro_f1']].mean()
+    p = _para_fold(para)
+    s['para_f1'] = p.groupby('model').macro_f1.mean() if len(p) else float('nan')
+    s['para_rec'] = p.groupby('model').ai_rec.mean() if len(p) and 'ai_rec' in p else float('nan')
     return s.sort_values('macro_f1', ascending=False)
 
 
@@ -141,32 +150,38 @@ def comparison(lang, results_dir, a_test, a_para):
     x = TXT[lang]
     a = _summary(a_test, a_para)
     best = a.index[0]
+    best_p = a.para_f1.idxmax() if a.para_f1.notna().any() else None
     light = next((m for m in a.index if m in CLASSIC), None)
     rows = [('A', f'{best} ({x["c_best"]})', x['d_v4'], *a.loc[best])]
-    if light:
+    if best_p and best_p != best:
+        rows.append(('A', f'{best_p} ({x["c_bestp"]})', x['d_v4'], *a.loc[best_p]))
+    if light and light not in (best, best_p):
         rows.append(('A', f'{light} ({x["c_light"]})', x['d_v4'], *a.loc[light]))
     v4 = results_dir / 'trackb_results_v4.csv'
     rep = results_dir / 'trackb_reported.json'
     same_data = v4.exists()
+    nan = float('nan')
     if same_data:
         b = _summary(*_load_results(v4))
         rows += [('B', m, x['d_v4'], *b.loc[m]) for m in b.index]
     elif rep.exists():
         import json
         for m in json.loads(rep.read_text(encoding='utf-8')).get('models', []):
-            rows.append(('B', m['name'], x['d_old'], m.get('macro_f1', float('nan')),
-                         m.get('roc_auc', float('nan')), m.get('paraphrase_auc') if m.get('paraphrase_auc') is not None else float('nan')))
+            g = lambda k: nan if m.get(k) is None else m[k]
+            rows.append(('B', m['name'], x['d_old'], g('macro_f1'), g('para_f1'), g('para_ai_caught')))
     else:
         return ''
     body = []
-    for trk, name, data, f1, auc, pa in rows:
-        f = lambda v: f'<td class="num">{x["na"] if v != v else f"{v:.3f}"}</td>'
-        body.append(f'<tr><td style="white-space:nowrap">{E(ui.trk(lang, "Track " + trk))}</td><td>{E(name)}</td><td>{E(data)}</td>{f(f1)}{f(auc)}{f(pa)}</tr>')
-    if same_data:
-        bb = b.iloc[0]
-        d = lambda v: f'<td class="num"><b>{v:+.3f}</b></td>' if v == v else '<td class="num">&mdash;</td>'
-        body.append(f'<tr><td colspan="3"><b>{x["c_diff"]}</b></td>{d(bb.macro_f1 - a.loc[best].macro_f1)}'
-                    f'{d(bb.roc_auc - a.loc[best].roc_auc)}{d(bb.para_auc - a.loc[best].para_auc)}</tr>')
+    f = lambda v: f'<td class="num">{x["na"] if v != v else f"{v:.3f}"}</td>'
+    pc = lambda v: f'<td class="num">{x["na"] if v != v else f"{v:.0%}"}</td>'
+    for trk, name, data, f1, pf1, prec in rows:
+        body.append(f'<tr><td style="white-space:nowrap">{E(ui.trk(lang, "Track " + trk))}</td><td>{E(name)}</td>'
+                    f'<td>{E(data)}</td>{f(f1)}{f(pf1)}{pc(prec)}</tr>')
+    pa = [r[4] for r in rows if r[0] == 'A' and r[4] == r[4]]
+    pb = [r[4] for r in rows if r[0] == 'B' and r[4] == r[4]]
+    if pa and pb:
+        body.append(f'<tr><td colspan="4"><b>{x["c_diff"]}</b></td><td class="num"><b>{max(pb) - max(pa):+.3f}</b></td>'
+                    f'<td class="num">&mdash;</td></tr>')
     head = ''.join(f'<th class="{"num" if i > 2 else ""}">{h}</th>' for i, h in
                    enumerate([x['c_track'], x['model'], x['c_data'], x['c_f1'], x['c_auc'], x['c_para']]))
     table = (f'<div class="rd-tablewrap"><table class="rd-table"><thead><tr>{head}</tr></thead>'
