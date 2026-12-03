@@ -90,8 +90,6 @@ def all_detector_rows(text, det, p):
             rows.append(dict(name=d.name, track=d.track, family=d.family, p=q, status=''))
         except Exception as e:  # one broken model must not break the page
             rows.append(dict(name=d.name, track=d.track, family=d.family, p=None, status=f'error ({e.__class__.__name__})'))
-    if not HAS_REWRITE:
-        rows.append(dict(name='', track='Track B', family='Rewrite-based', p=None, status='In development'))
     return rows
 
 
