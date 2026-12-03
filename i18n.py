@@ -7,13 +7,16 @@ S = {
   'tagline': 'AI-generated text detection for Bangla',
   'badge': 'Research prototype',
   'hero_title': 'Was this Bangla text written by a person or by AI?',
-  'hero_text': 'Paste a passage or upload a document. Detectors trained for the BanglaRAiDAR thesis estimate how likely '
-               'each part is to be machine-generated, and show the evidence behind that estimate.',
+  'hero_text': 'This page runs the detectors developed and evaluated in the thesis. Paste Bangla text or upload a document: '
+               'each passage is scored by every detector, and the words behind a score can be shown. Scores are estimates, '
+               'not proof of authorship.',
+  'dept': 'Department of Computer Science & Engineering', 'inst': 'University of Asia Pacific',
+  'sup': 'Supervisor', 'cosup': 'Co-supervisor', 'ug_thesis': 'Undergraduate thesis',
   'tab_check': 'Check', 'tab_method': 'Method', 'tab_results': 'Results', 'tab_about': 'About',
   'in_paste': 'Paste text', 'in_upload': 'Upload document',
   'sec_text': 'Text', 'placeholder': 'Paste Bangla text here…',
   'words_zero': '0 words. At least 100 recommended.', 'words_n': '{n} words', 'words_short': ' (short text, less reliable)',
-  'samples': 'Samples', 'samples_note': 'held out from training',
+  'samples': 'Try a sample', 'samples_note': 'not used in training',
   'upload_label': 'PDF, Word (.docx) or text file', 'upload_note': 'Up to about 20 pages. Uploaded files are deleted as soon as they are read; reports are deleted after 30 minutes.',
   'primary': 'Detector', 'analyze': 'Analyze', 'clear': 'Clear',
   'empty': 'Paste a Bangla passage, choose a sample or upload a document, then select <b>Analyze</b>.',
@@ -50,7 +53,7 @@ S = {
   'e_nomodel': 'No detectors are installed.',
   'pass_label': '¶{i} · {p}% AI · {s}…',
   'n_cut': 'Only the first {n} words were analysed.',
-  'footer': 'Research prototype. Results are probabilistic and are not proof of authorship.',
+  'footer': 'Results are probabilistic and are not proof of authorship.',
   'r_title': 'BanglaRAiDAR report', 'r_file': 'Document', 'r_date': 'Date', 'r_detector': 'Detector', 'r_pasted': 'Pasted text',
   'r_disclaimer': 'This report is produced by a research prototype. Detector scores are probabilistic estimates, not proof that '
                   'a text was or was not written with AI, and should not be the only basis for any decision.',
@@ -61,13 +64,16 @@ S = {
   'tagline': 'বাংলা লেখায় এআই শনাক্তকরণ',
   'badge': 'গবেষণা প্রোটোটাইপ',
   'hero_title': 'এই বাংলা লেখাটি কি মানুষের লেখা, নাকি এআই-এর?',
-  'hero_text': 'লেখা পেস্ট করুন বা নথি আপলোড করুন। BanglaRAiDAR থিসিসের জন্য প্রশিক্ষিত ডিটেক্টরগুলো লেখার প্রতিটি অংশ '
-               'যন্ত্রে তৈরি হওয়ার সম্ভাবনা কতটা, তা অনুমান করে এবং সেই অনুমানের পেছনের প্রমাণও দেখায়।',
+  'hero_text': 'এই পাতায় থিসিসে তৈরি ও মূল্যায়িত ডিটেক্টরগুলো চালানো যায়। বাংলা লেখা পেস্ট করুন বা নথি আপলোড করুন: '
+               'প্রতিটি অংশকে প্রতিটি ডিটেক্টর স্কোর দেয়, এবং কোন শব্দের কারণে স্কোর, তাও দেখা যায়। স্কোর একটি অনুমান, '
+               'লেখকত্বের প্রমাণ নয়।',
+  'dept': 'কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং বিভাগ', 'inst': 'ইউনিভার্সিটি অব এশিয়া প্যাসিফিক',
+  'sup': 'তত্ত্বাবধায়ক', 'cosup': 'সহ-তত্ত্বাবধায়ক', 'ug_thesis': 'স্নাতক থিসিস',
   'tab_check': 'যাচাই', 'tab_method': 'পদ্ধতি', 'tab_results': 'ফলাফল', 'tab_about': 'পরিচিতি',
   'in_paste': 'লেখা পেস্ট', 'in_upload': 'নথি আপলোড',
   'sec_text': 'লেখা', 'placeholder': 'এখানে বাংলা লেখা পেস্ট করুন…',
   'words_zero': '০ শব্দ। অন্তত ১০০ শব্দ হলে ভালো।', 'words_n': '{n} শব্দ', 'words_short': ' (ছোট লেখা, ফল কম নির্ভরযোগ্য)',
-  'samples': 'নমুনা', 'samples_note': 'প্রশিক্ষণে ব্যবহৃত হয়নি',
+  'samples': 'একটি নমুনা দেখুন', 'samples_note': 'প্রশিক্ষণে ব্যবহৃত হয়নি',
   'upload_label': 'PDF, Word (.docx) বা টেক্সট ফাইল', 'upload_note': 'প্রায় ২০ পৃষ্ঠা পর্যন্ত। আপলোড করা ফাইল পড়ার সঙ্গে সঙ্গে মুছে ফেলা হয়; রিপোর্ট ৩০ মিনিট পর মুছে যায়।',
   'primary': 'ডিটেক্টর', 'analyze': 'বিশ্লেষণ করুন', 'clear': 'মুছুন',
   'empty': 'বাংলা লেখা পেস্ট করুন, নমুনা বেছে নিন বা নথি আপলোড করুন, তারপর <b>বিশ্লেষণ করুন</b> চাপুন।',
@@ -104,7 +110,7 @@ S = {
   'e_nomodel': 'কোনো ডিটেক্টর ইনস্টল করা নেই।',
   'pass_label': '¶{i} · {p}% এআই · {s}…',
   'n_cut': 'শুধু প্রথম {n} শব্দ বিশ্লেষণ করা হয়েছে।',
-  'footer': 'গবেষণা প্রোটোটাইপ। ফলাফল সম্ভাবনাভিত্তিক, লেখকত্বের প্রমাণ নয়।',
+  'footer': 'ফলাফল সম্ভাবনাভিত্তিক, লেখকত্বের প্রমাণ নয়।',
   'r_title': 'BanglaRAiDAR রিপোর্ট', 'r_file': 'নথি', 'r_date': 'তারিখ', 'r_detector': 'ডিটেক্টর', 'r_pasted': 'পেস্ট করা লেখা',
   'r_disclaimer': 'এই রিপোর্টটি একটি গবেষণা প্রোটোটাইপের তৈরি। ডিটেক্টরের স্কোর সম্ভাবনাভিত্তিক অনুমান; কোনো লেখা এআই দিয়ে লেখা '
                   'হয়েছে কি হয়নি তার প্রমাণ নয়, এবং কোনো সিদ্ধান্তের একমাত্র ভিত্তি হওয়া উচিত নয়।',

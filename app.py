@@ -34,8 +34,11 @@ from preprocess import BUET_AVAILABLE, clean, text_stats
 # ------------------------------------------------------------------ edit these for the public version
 SITE = {
     'name': 'BanglaRAiDAR',
-    'authors': 'Samira Islam, Mumtahin Zannat Khan, Jannatun Nur Sumaiya',
+    'title': 'Script-Aware AI Text Detection for Bangla',   # thesis title, as on the report's title page
+    'authors': 'Samira Islam, Jannatun Nur Sumaiya, Mumtahin Zannat Khan',
     'supervisor': 'Dr. Nasima Begum',
+    'cosupervisor': 'AL-Amin Sany',
+    'department': 'Department of Computer Science & Engineering',
     'institution': 'University of Asia Pacific',
     'year': '2026',
     'contact': '',        # e.g. an e-mail address or a link
@@ -242,7 +245,7 @@ with gr.Blocks(title=f'{SITE["name"]}: {t(L0, "tagline")}', delete_cache=(600, 1
     doc_cache = gr.State(None)
 
     with gr.Row(equal_height=True, elem_classes='rd-toprow'):
-        header = HTML(ui.header(SITE['name'], L0), scale=5)
+        header = HTML(ui.header(SITE, L0), scale=5)
         lang_pick = gr.Radio(list(LANGS), value='English', show_label=False, container=False, scale=1, min_width=170,
                              elem_classes='rd-lang')
     hero = HTML(ui.hero(L0))
@@ -293,7 +296,7 @@ with gr.Blocks(title=f'{SITE["name"]}: {t(L0, "tagline")}', delete_cache=(600, 1
         with gr.Tab(t(L0, 'tab_about')) as tab_about:
             about_html = HTML(pages.about_page(L0, SITE))
 
-    footer_left = f'&copy; {SITE["year"]} {ui.E(SITE["name"])}' + (f' &middot; {ui.E(SITE["institution"])}' if SITE['institution'] else '')
+    footer_left = f'&copy; {SITE["year"]} {ui.E(SITE["authors"])}' + (f' &middot; {ui.E(SITE["institution"])}' if SITE['institution'] else '')
     footer = HTML(ui.footer(footer_left, L0))
 
     # ---- events
@@ -315,7 +318,7 @@ with gr.Blocks(title=f'{SITE["name"]}: {t(L0, "tagline")}', delete_cache=(600, 1
     def switch(choice, state, i, text):
         lg = LANGS.get(choice, 'en')
         static = [
-            lg, ui.header(SITE['name'], lg), ui.hero(lg),
+            lg, ui.header(SITE, lg), ui.hero(lg),
             gr.Tab(label=t(lg, 'tab_check')), gr.Tab(label=t(lg, 'tab_method')), gr.Tab(label=t(lg, 'tab_results')),
             gr.Tab(label=t(lg, 'tab_about')), gr.Tab(label=t(lg, 'in_paste')), gr.Tab(label=t(lg, 'in_upload')),
             gr.Textbox(placeholder=t(lg, 'placeholder')), ui.word_count(len((text or '').split()), lg),

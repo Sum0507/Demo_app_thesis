@@ -20,7 +20,7 @@ STEPS = {
 TXT = {
  'en': dict(
   how='How it works', how_lede='Every text goes through the same four steps. The detectors only predict; nothing you submit is used for training.',
-  step='STEP', live='Live', dev='In development', tested='Tested (v3): negative',
+  step='Step', live='Live', dev='In development', tested='Tested (v3): negative',
   c_bestp='best on paraphrases',
   ta_t='Track A: trained classifiers', ta_p='Lightweight classical models on character n-gram TF-IDF features, which run in milliseconds on a CPU, and fine-tuned Bangla and multilingual transformers.',
   tb_t='Track B: paraphrase-aware detectors', tb_p="Built for the weak spot Track A found: AI paraphrases of human writing, where every Track A model drops to 0.39–0.64 macro-F1. The key idea is <b>hard cases</b>: about 2,570 human passages reworded by BanglaT5, back-translation and Gemini, labelled as AI and added to training (taken only from each fold's training side; Gemini rewrites are dropped when Gemini is the unseen writer). On the v4 folds this lifts paraphrase macro-F1 from 0.60 to 0.72–0.73 while the normal test stays at 0.98. A contrastive loss and a kNN memory were also tried and add nothing on top. The same hard cases train a character-level CNN from zero (about 290K parameters, 1 MB) that runs on any CPU.",
@@ -44,7 +44,7 @@ TXT = {
   cmp_note_v4='Both tracks are evaluated on the same v4 folds and paraphrase set; the paraphrase columns use the fold where ChatGPT is held out.',
   about='About',
   about_p='BanglaRAiDAR is an undergraduate thesis project on detecting AI-generated Bangla text with lightweight methods. Track A evaluates trained classifiers, from lightweight TF-IDF models to fine-tuned transformers, under an evaluation designed to avoid data leakage and shortcut features. Track B proposes paraphrase-aware detectors for the case where Track A fails: AI rewrites of human writing.',
-  people=[('authors', 'Authors'), ('supervisor', 'Supervisor'), ('institution', 'Institution'), ('contact', 'Contact'), ('code_url', 'Code')],
+  people=[('authors', 'Authors'), ('supervisor', 'Supervisor'), ('cosupervisor', 'Co-supervisor'), ('department', 'Department'), ('institution', 'Institution'), ('contact', 'Contact'), ('code_url', 'Code')],
   resp='Use it responsibly',
   resp_l=['A detector gives probabilistic evidence, not proof. Do not use it as the only basis for decisions about a person.',
           'Short texts (under about 100 words) are much less reliable.',
@@ -79,7 +79,7 @@ TXT = {
   cmp_note_v4='দুই ট্র্যাকই একই v4 ফোল্ড ও প্যারাফ্রেজ সেটে মূল্যায়িত; প্যারাফ্রেজের কলামগুলো সেই ফোল্ডের, যেখানে ChatGPT বাদ রাখা।',
   about='পরিচিতি',
   about_p='BanglaRAiDAR হালকা পদ্ধতিতে এআই-লিখিত বাংলা লেখা শনাক্ত করার একটি স্নাতক থিসিস প্রকল্প। ডেটা ফাঁস ও শর্টকাট বৈশিষ্ট্য এড়ানোর মতো করে সাজানো মূল্যায়নে ট্র্যাক এ হালকা TF-IDF মডেল থেকে ফাইন-টিউন করা ট্রান্সফরমার পর্যন্ত প্রশিক্ষিত ক্লাসিফায়ার মূল্যায়ন করে। ট্র্যাক বি সেই জায়গার জন্য প্যারাফ্রেজ-সচেতন ডিটেক্টর প্রস্তাব করে যেখানে ট্র্যাক এ ব্যর্থ হয়: মানুষের লেখার এআই রিরাইট।',
-  people=[('authors', 'লেখক'), ('supervisor', 'তত্ত্বাবধায়ক'), ('institution', 'প্রতিষ্ঠান'), ('contact', 'যোগাযোগ'), ('code_url', 'কোড')],
+  people=[('authors', 'লেখক'), ('supervisor', 'তত্ত্বাবধায়ক'), ('cosupervisor', 'সহ-তত্ত্বাবধায়ক'), ('department', 'বিভাগ'), ('institution', 'প্রতিষ্ঠান'), ('contact', 'যোগাযোগ'), ('code_url', 'কোড')],
   resp='দায়িত্বের সঙ্গে ব্যবহার করুন',
   resp_l=['ডিটেক্টর সম্ভাবনাভিত্তিক প্রমাণ দেয়, নিশ্চিত প্রমাণ নয়। কোনো ব্যক্তির বিষয়ে সিদ্ধান্তের একমাত্র ভিত্তি হিসেবে এটি ব্যবহার করবেন না।',
           'ছোট লেখা (প্রায় ১০০ শব্দের কম) অনেক কম নির্ভরযোগ্য।',
@@ -214,8 +214,8 @@ def results_page(lang, results_dir):
 def about_page(lang, site):
     x = TXT[lang]
     who = ''.join(f'<p><b>{label}:</b> {E(site[k])}</p>' for k, label in x['people'] if site.get(k))
-    bib = (f'@thesis{{banglaraidar{site["year"]},\n  title  = {{Lightweight Detection of AI-Generated Bangla Text: '
-           f'Proposing BanglaRAiDAR and Evaluating Trained Classifiers}},\n  author = {{{site["authors"] or "..."}}},\n'
+    bib = (f'@thesis{{banglaraidar{site["year"]},\n  title  = {{{site["name"]}: {site.get("title", "")}}},\n'
+           f'  author = {{{" and ".join(x.strip() for x in site["authors"].split(",")) or "..."}}},\n'
            f'  school = {{{site["institution"] or "..."}}},\n  year   = {{{site["year"]}}}\n}}')
     resp = ''.join(f'<li>{li}</li>' for li in x['resp_l'])
     return f"""<div class="rd-page">

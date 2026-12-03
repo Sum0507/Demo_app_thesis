@@ -4,16 +4,17 @@ import html
 import gradio as gr
 
 # ------------------------------------------------------------------ theme
-FONT = [gr.themes.GoogleFont('Inter'), gr.themes.GoogleFont('Hind Siliguri'), 'system-ui', 'sans-serif']
+FONT = [gr.themes.GoogleFont('Source Sans 3'), gr.themes.GoogleFont('Hind Siliguri'), 'system-ui', 'sans-serif']
 MONO = [gr.themes.GoogleFont('JetBrains Mono'), 'ui-monospace', 'monospace']
 
-INK, INK_D = '#16181d', '#e8e7e3'
-MUTED, MUTED_D = '#5d636f', '#9da2ac'
-LINE, LINE_D = '#e2dfd8', '#2a2e35'
-PAPER, PAPER_D = '#f6f5f1', '#111316'
-CARD, CARD_D = '#ffffff', '#181b20'
+INK, INK_D = '#1b1b1b', '#e6e4df'
+MUTED, MUTED_D = '#555b63', '#a0a4ab'
+LINE, LINE_D = '#d5d4cf', '#34373c'
+PAPER, PAPER_D = '#ffffff', '#141517'
+CARD, CARD_D = '#ffffff', '#1a1c1f'
+ACCENT, ACCENT_D = '#1f3a5f', '#9db8dc'   # one quiet academic navy
 
-THEME = gr.themes.Base(font=FONT, font_mono=MONO, radius_size=gr.themes.sizes.radius_sm,
+THEME = gr.themes.Base(font=FONT, font_mono=MONO, radius_size=gr.themes.sizes.radius_none,
                        text_size=gr.themes.sizes.text_md, neutral_hue='stone').set(
     body_background_fill=PAPER, body_background_fill_dark=PAPER_D,
     body_text_color=INK, body_text_color_dark=INK_D,
@@ -23,32 +24,32 @@ THEME = gr.themes.Base(font=FONT, font_mono=MONO, radius_size=gr.themes.sizes.ra
     border_color_primary=LINE, border_color_primary_dark=LINE_D,
     block_background_fill=CARD, block_background_fill_dark=CARD_D,
     block_border_color=LINE, block_border_color_dark=LINE_D,
-    block_border_width='1px', block_shadow='none', block_shadow_dark='none', block_radius='10px',
+    block_border_width='1px', block_shadow='none', block_shadow_dark='none', block_radius='3px',
     block_label_background_fill='transparent', block_label_background_fill_dark='transparent',
     block_label_text_color=MUTED, block_label_text_color_dark=MUTED_D, block_label_border_width='0',
     block_label_text_weight='500', block_title_text_color=MUTED, block_title_text_color_dark=MUTED_D,
     block_title_text_weight='500',
     input_background_fill=CARD, input_background_fill_dark='#14171b',
     input_border_color=LINE, input_border_color_dark=LINE_D,
-    input_border_color_focus=INK, input_border_color_focus_dark=INK_D,
+    input_border_color_focus=ACCENT, input_border_color_focus_dark=ACCENT_D,
     input_shadow='none', input_shadow_dark='none', input_shadow_focus='none', input_shadow_focus_dark='none',
-    button_primary_background_fill=INK, button_primary_background_fill_dark=INK_D,
-    button_primary_background_fill_hover='#2c3039', button_primary_background_fill_hover_dark='#ffffff',
+    button_primary_background_fill=ACCENT, button_primary_background_fill_dark=ACCENT_D,
+    button_primary_background_fill_hover='#16304f', button_primary_background_fill_hover_dark='#b9cde8',
     button_primary_text_color='#ffffff', button_primary_text_color_dark='#111316',
-    button_primary_border_color=INK, button_primary_border_color_dark=INK_D,
+    button_primary_border_color=ACCENT, button_primary_border_color_dark=ACCENT_D,
     button_secondary_background_fill=CARD, button_secondary_background_fill_dark=CARD_D,
-    button_secondary_background_fill_hover=PAPER, button_secondary_background_fill_hover_dark='#20242a',
+    button_secondary_background_fill_hover='#f3f3f1', button_secondary_background_fill_hover_dark='#22252a',
     button_secondary_border_color=LINE, button_secondary_border_color_dark=LINE_D,
     button_secondary_text_color=INK, button_secondary_text_color_dark=INK_D,
     button_primary_shadow='none', button_secondary_shadow='none', button_border_width='1px',
-    color_accent=INK, color_accent_soft='#ecebe6', color_accent_soft_dark='#22262c',
+    color_accent=ACCENT, color_accent_soft='#eef1f5', color_accent_soft_dark='#22262c',
     slider_color=INK, slider_color_dark=INK_D, loader_color=INK, loader_color_dark=INK_D,
-    link_text_color='#1f5fa8', link_text_color_dark='#79a8e6',
+    link_text_color=ACCENT, link_text_color_dark=ACCENT_D,
 )
 
 HEAD = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600'
-        '&display=swap" rel="stylesheet">'
+        '&family=Noto+Serif+Bengali:wght@500;600&display=swap" rel="stylesheet">'
         # Gradio prefixes rules in `css` with its own container class, so rules for its outer layout go here
         '<style>@media (max-width:640px){.gradio-container .main.fillable{padding-left:0!important;'
         'padding-right:0!important}}</style>')
@@ -205,6 +206,98 @@ button[role="tab"][aria-selected="true"]{color:var(--rd-ink)!important;box-shado
 .rd-lang label.selected{background:var(--rd-ink)!important;color:var(--rd-paper)!important}
 .rd-lang input{display:none!important}
 @media (max-width:640px){.rd-toprow .rd-tagline{display:none}.rd-lang label{padding:4px 10px!important}}
+/* ===== academic look (2026-12-03): white page, paper-style title block, booktabs tables, no pills or caps ===== */
+:root{--rd-ink:#1b1b1b;--rd-muted:#555b63;--rd-line:#d5d4cf;--rd-paper:#fff;--rd-card:#fff;--rd-acc:#1f3a5f;
+ --rd-ai:#a3361b;--rd-ai-soft:rgba(163,54,27,.10);--rd-hu:#1f5a96;--rd-hu-soft:rgba(31,90,150,.10);
+ --rd-mid:#7a5c12;--rd-mid-soft:rgba(122,92,18,.10);--rd-serif:'Source Serif 4','Noto Serif Bengali',Georgia,serif}
+.dark{--rd-ink:#e6e4df;--rd-muted:#a0a4ab;--rd-line:#34373c;--rd-paper:#141517;--rd-card:#1a1c1f;--rd-acc:#9db8dc;
+ --rd-ai:#ec8a62;--rd-ai-soft:rgba(236,138,98,.14);--rd-hu:#8db4e8;--rd-hu-soft:rgba(141,180,232,.14);
+ --rd-mid:#d6b25a;--rd-mid-soft:rgba(214,178,90,.14)}
+.gradio-container{max-width:1080px!important}
+.rd-serif,.rd-hero h1,.rd-verdict,.rd-page h2{font-family:var(--rd-serif)!important}
+
+/* title block */
+.rd-toprow{border-bottom:2px solid var(--rd-ink)!important;align-items:flex-start!important;padding-top:26px}
+.rd-top{display:block;padding:0 0 18px;border:0}
+.rd-inst{font-size:.86rem;color:var(--rd-muted);margin-bottom:10px}
+.rd-title{font-family:var(--rd-serif);font-weight:600;font-size:2.1rem;line-height:1.1;margin:0;letter-spacing:-.01em;color:var(--rd-ink)}
+.rd-subtitle{font-family:var(--rd-serif);font-size:1.2rem;color:var(--rd-ink);margin:4px 0 12px}
+.rd-authors{font-size:1rem;font-weight:600;color:var(--rd-ink)}
+.rd-sup{font-size:.9rem;color:var(--rd-muted);margin-top:3px}
+.rd-hero{padding:18px 0 14px;max-width:780px}
+.rd-hero p{color:var(--rd-ink);font-size:1rem;line-height:1.65}
+
+/* language switch: plain text, the current one underlined */
+.rd-lang .wrap{border:0!important;background:transparent!important;padding:0!important;gap:0!important;display:flex!important;justify-content:flex-end!important}
+.rd-lang label{border-radius:0!important;padding:2px 8px!important;font-size:.9rem!important;color:var(--rd-muted)!important}
+.rd-lang label + label{border-left:1px solid var(--rd-line)!important}
+.rd-lang label.selected{background:transparent!important;color:var(--rd-ink)!important;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* tabs */
+[role="tablist"]{border-bottom:1px solid var(--rd-line)!important}
+button[role="tab"]{font-size:.98rem!important}
+button[role="tab"][aria-selected="true"]{color:var(--rd-ink)!important;font-weight:600!important;box-shadow:inset 0 -2px 0 var(--rd-acc)!important}
+
+/* section headings: sentence case, no letter-spaced caps */
+.rd-h{margin:14px 0 4px}
+.rd-h h3{font-family:var(--rd-serif);font-size:1.08rem;letter-spacing:0;text-transform:none;color:var(--rd-ink);font-weight:600}
+.rd-eyebrow{font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--rd-ink);font-weight:600}
+
+/* samples: a line of text links instead of pill buttons */
+.rd-samples{gap:4px 16px!important}
+.rd-samples button{border:0!important;background:transparent!important;box-shadow:none!important;padding:2px 0!important;
+ border-radius:0!important;color:var(--rd-acc)!important;font-weight:400!important;font-size:.92rem!important;
+ text-decoration:underline;text-underline-offset:3px;min-height:0!important}
+.rd-samples button:hover{text-decoration-thickness:2px}
+
+/* result box */
+.rd-result{border-radius:3px;border-color:var(--rd-line);padding:20px 22px 18px;min-height:0}
+.rd-empty{min-height:220px}
+.rd-empty svg{display:none}
+.rd-verdict{font-size:1.6rem;margin:6px 0 0}
+.rd-num{font-size:2.2rem;font-weight:600}
+.rd-meter{height:6px;border-radius:0}
+.rd-meter i{border-radius:0}
+.rd-notes li{background:transparent;border-left:3px solid var(--rd-mid);border-radius:0;padding:4px 10px}
+
+/* tables: booktabs style (thick rule top and bottom, thin rule under the header) */
+.rd-tablewrap{border:0;border-radius:0;background:transparent;border-top:2px solid var(--rd-ink);border-bottom:2px solid var(--rd-ink)}
+.rd-table th{text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--rd-ink);border-bottom:1px solid var(--rd-ink)!important}
+.rd-table td{border-bottom:1px solid var(--rd-line)!important}
+.rd-bar span,.rd-bar span i{border-radius:0}
+
+/* verdicts and statuses as plain text, not pills */
+.rd-pill{background:transparent!important;padding:0;border-radius:0;font-size:.9rem}
+.rd-pill.na{color:var(--rd-muted)}
+.rd-status{background:transparent!important;text-transform:none;letter-spacing:0;font-weight:500;font-style:italic;
+ font-size:.85rem;padding:0;margin-left:6px;color:var(--rd-muted)!important}
+.rd-status::before{content:'('} .rd-status::after{content:')'}
+.rd-status.on{color:var(--rd-hu)!important}
+
+/* method and results pages */
+.rd-page{max-width:840px}
+.rd-page h2{font-size:1.45rem;border-bottom:1px solid var(--rd-line);padding-bottom:6px}
+.rd-step{border:0;border-top:2px solid var(--rd-acc);border-radius:0;background:transparent;padding:10px 2px 0}
+.rd-step b{letter-spacing:0;text-transform:none;font-size:.85rem;color:var(--rd-acc)}
+.rd-card2{border:0;border-left:3px solid var(--rd-line);border-radius:0;background:transparent;padding:2px 0 2px 16px}
+.rd-card2 h3{font-family:var(--rd-serif);font-size:1.08rem}
+.rd-cite{border-radius:3px;background:#f7f7f5}
+.dark .rd-cite{background:var(--rd-card)}
+
+/* document report and evidence */
+.rd-reading,.rd-ev-col{border-radius:3px}
+.rd-ev-col h4{letter-spacing:0;text-transform:none;font-size:.95rem}
+.rd-stack{border-radius:0;height:8px}
+.rd-pass{border-radius:0;border-width:0 0 1px 3px;border-bottom-color:var(--rd-line);padding:10px 14px;margin-bottom:6px}
+.rd-pass-ai{background:var(--rd-card)}
+
+/* footer */
+.rd-foot{border-top:1px solid var(--rd-ink)}
+@media (max-width:640px){.rd-title{font-size:1.7rem}.rd-subtitle{font-size:1.05rem}.rd-toprow{padding-top:16px}
+ .rd-toprow{flex-wrap:wrap!important}
+ .rd-toprow > *{flex:1 1 100%!important;min-width:100%!important;max-width:100%!important}
+ .rd-lang{order:-1;margin-left:0!important;margin-bottom:6px!important}
+}
 """
 
 LOGO = ('<svg class="rd-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
@@ -233,14 +326,22 @@ def pct(lang, p):
 
 
 # ------------------------------------------------------------------ views
-def header(name, lang):
-    return (f'<header class="rd-top"><div class="rd-brand">{LOGO}<div><div class="rd-name">{E(name)}</div>'
-            f'<div class="rd-tagline">{E(t(lang, "tagline"))}</div></div></div>'
-            f'<div class="rd-badge">{E(t(lang, "badge"))}</div></header>')
+def header(site, lang):
+    """Title block in the style of a thesis title page: institution, name, thesis title, authors, supervisors."""
+    inst = ' &middot; '.join(E(t(lang, k)) for k in ('inst', 'dept'))
+    sup = [f'{t(lang, "sup")}: {E(site["supervisor"])}'] if site.get('supervisor') else []
+    if site.get('cosupervisor'):
+        sup.append(f'{t(lang, "cosup")}: {E(site["cosupervisor"])}')
+    sup.append(f'{t(lang, "ug_thesis")}, {num(lang, site.get("year", ""))}')
+    return (f'<header class="rd-top"><div class="rd-inst">{inst}</div>'
+            f'<h1 class="rd-title">{E(site["name"])}</h1>'
+            + (f'<div class="rd-subtitle">{E(site["title"])}</div>' if site.get('title') else '')
+            + f'<div class="rd-authors">{E(site.get("authors", ""))}</div>'
+            f'<div class="rd-sup">{" &middot; ".join(sup)}</div></header>')
 
 
 def hero(lang):
-    return f'<section class="rd-hero"><h1>{E(t(lang, "hero_title"))}</h1><p>{E(t(lang, "hero_text"))}</p></section>'
+    return f'<section class="rd-hero"><p>{E(t(lang, "hero_text"))}</p></section>'
 
 
 def section(title, right=''):
