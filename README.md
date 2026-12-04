@@ -1,5 +1,5 @@
 ---
-title: BanglaRAiDAR
+title: BAIDR
 emoji: 🔎
 colorFrom: blue
 colorTo: indigo
