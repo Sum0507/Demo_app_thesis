@@ -1,5 +1,5 @@
 ---
-title: BAIDR
+title: BAID (Bangla AI-text Detection
 emoji: 🔎
 colorFrom: blue
 colorTo: indigo
