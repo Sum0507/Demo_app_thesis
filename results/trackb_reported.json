@@ -1,8 +1,35 @@
-{"source": "Track B team's summary of their v4 run (Dec 2, 2026): same 5 leave-one-generator-out folds and paraphrase set as Track A. macro_f1 = normal test, mean of folds; para_f1 / para_ai_caught = paraphrase set, ChatGPT-held-out fold. Char-CNN rows are means of 3 seeds. Not yet re-checked against the raw per-run files; replace with trackb_results_v4.csv when available.",
+{
+ "source": "Track B team's summary of their v4 run (Dec 2, 2026): same 5 leave-one-generator-out folds and paraphrase set as Track A. macro_f1 = normal test, mean of folds; para_f1 / para_ai_caught = paraphrase set, ChatGPT-held-out fold. Char-CNN rows are means of 3 seeds. Not yet re-checked against the raw per-run files; replace with trackb_results_v4.csv when available.",
  "models": [
-  {"name": "BanglaBERT + hard cases (B)", "macro_f1": null, "para_f1": 0.732, "para_ai_caught": null},
-  {"name": "BanglaBERT + hard cases + contrastive + kNN (D)", "macro_f1": 0.983, "para_f1": 0.717, "para_ai_caught": 0.87},
-  {"name": "BanglaBERT, Track B training without hard cases (A)", "macro_f1": 0.984, "para_f1": 0.603, "para_ai_caught": 0.54},
-  {"name": "Char-CNN + hard cases, 1 MB (3 seeds)", "macro_f1": 0.961, "para_f1": 0.647, "para_ai_caught": 0.72},
-  {"name": "Char-CNN without hard cases (3 seeds)", "macro_f1": 0.966, "para_f1": 0.536, "para_ai_caught": 0.40}
- ]}
+  {
+   "name": "BanglaBERT + hard cases (B, main model)",
+   "macro_f1": null,
+   "para_f1": 0.732,
+   "para_ai_caught": null
+  },
+  {
+   "name": "B + contrastive + kNN (D, variant)",
+   "macro_f1": 0.983,
+   "para_f1": 0.717,
+   "para_ai_caught": 0.87
+  },
+  {
+   "name": "BanglaBERT, Track B training without hard cases (A)",
+   "macro_f1": 0.984,
+   "para_f1": 0.603,
+   "para_ai_caught": 0.54
+  },
+  {
+   "name": "Char-CNN + hard cases, 1 MB (3 seeds)",
+   "macro_f1": 0.961,
+   "para_f1": 0.647,
+   "para_ai_caught": 0.72
+  },
+  {
+   "name": "Char-CNN without hard cases (3 seeds)",
+   "macro_f1": 0.966,
+   "para_f1": 0.536,
+   "para_ai_caught": 0.4
+  }
+ ]
+}
