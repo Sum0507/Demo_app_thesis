@@ -33,7 +33,7 @@ S = {
   'download': 'Download PDF report',
   'sec_agree': 'Detector agreement', 'threshold': 'decision threshold 50%',
   'th_detector': 'Detector', 'th_type': 'Type', 'th_p': 'P(AI)', 'th_verdict': 'Verdict', 'in_dev': 'In development',
-  'v_ai': 'AI', 'v_hu': 'Human', 'track_a': 'Track A', 'track_b': 'Track B', 'trackb_name': 'Rewrite check (RAiDAR)',
+  'v_ai': 'AI', 'v_hu': 'Human', 'track_a': 'Track A', 'track_b': 'Track B', 'trackb_name': 'Rewriting baseline (RAiDAR)',
   'fam_classic': 'Classical ML (lightweight)', 'fam_tr': 'Transformer', 'fam_rw': 'Rewrite-based', 'fam_cnn': 'Character-level CNN',
   'ev_ai': 'Strongest evidence for AI', 'ev_hu': 'Strongest evidence for human', 'to_ai': 'towards AI', 'to_hu': 'towards human',
   'ev_exact': '{d}: exact contribution of each word to the model score',
@@ -54,7 +54,7 @@ S = {
   'pass_label': '¶{i} · {p}% AI · {s}…',
   'n_cut': 'Only the first {n} words were analysed.',
   'footer': 'Results are probabilistic and are not proof of authorship.',
-  'r_title': 'BanglaRAiDAR report', 'r_file': 'Document', 'r_date': 'Date', 'r_detector': 'Detector', 'r_pasted': 'Pasted text',
+  'r_title': 'AI-text detection report', 'r_file': 'Document', 'r_date': 'Date', 'r_detector': 'Detector', 'r_pasted': 'Pasted text',
   'r_disclaimer': 'This report is produced by a research prototype. Detector scores are probabilistic estimates, not proof that '
                   'a text was or was not written with AI, and should not be the only basis for any decision.',
   'r_passage': 'Passage {i}', 'r_method': 'Text is cleaned with the same rules as the training data and split into passages of '
@@ -90,7 +90,7 @@ S = {
   'download': 'PDF রিপোর্ট ডাউনলোড',
   'sec_agree': 'ডিটেক্টরগুলোর মত', 'threshold': 'সিদ্ধান্তের সীমা ৫০%',
   'th_detector': 'ডিটেক্টর', 'th_type': 'ধরন', 'th_p': 'P(AI)', 'th_verdict': 'রায়', 'in_dev': 'তৈরি হচ্ছে',
-  'v_ai': 'এআই', 'v_hu': 'মানুষ', 'track_a': 'ট্র্যাক এ', 'track_b': 'ট্র্যাক বি', 'trackb_name': 'রিরাইট যাচাই (RAiDAR)',
+  'v_ai': 'এআই', 'v_hu': 'মানুষ', 'track_a': 'ট্র্যাক এ', 'track_b': 'ট্র্যাক বি', 'trackb_name': 'রিরাইট-ভিত্তিক বেসলাইন (RAiDAR)',
   'fam_classic': 'ক্লাসিক্যাল এমএল (হালকা)', 'fam_tr': 'ট্রান্সফরমার', 'fam_rw': 'রিরাইট-ভিত্তিক', 'fam_cnn': 'ক্যারেক্টার-লেভেল CNN',
   'ev_ai': 'এআই-এর পক্ষে সবচেয়ে জোরালো প্রমাণ', 'ev_hu': 'মানুষের পক্ষে সবচেয়ে জোরালো প্রমাণ', 'to_ai': 'এআই-এর দিকে', 'to_hu': 'মানুষের দিকে',
   'ev_exact': '{d}: মডেলের স্কোরে প্রতিটি শব্দের সঠিক অবদান',
@@ -111,7 +111,7 @@ S = {
   'pass_label': '¶{i} · {p}% এআই · {s}…',
   'n_cut': 'শুধু প্রথম {n} শব্দ বিশ্লেষণ করা হয়েছে।',
   'footer': 'ফলাফল সম্ভাবনাভিত্তিক, লেখকত্বের প্রমাণ নয়।',
-  'r_title': 'BanglaRAiDAR রিপোর্ট', 'r_file': 'নথি', 'r_date': 'তারিখ', 'r_detector': 'ডিটেক্টর', 'r_pasted': 'পেস্ট করা লেখা',
+  'r_title': 'এআই-লেখা শনাক্তকরণ রিপোর্ট', 'r_file': 'নথি', 'r_date': 'তারিখ', 'r_detector': 'ডিটেক্টর', 'r_pasted': 'পেস্ট করা লেখা',
   'r_disclaimer': 'এই রিপোর্টটি একটি গবেষণা প্রোটোটাইপের তৈরি। ডিটেক্টরের স্কোর সম্ভাবনাভিত্তিক অনুমান; কোনো লেখা এআই দিয়ে লেখা '
                   'হয়েছে কি হয়নি তার প্রমাণ নয়, এবং কোনো সিদ্ধান্তের একমাত্র ভিত্তি হওয়া উচিত নয়।',
   'r_passage': 'অংশ {i}', 'r_method': 'লেখাটি প্রশিক্ষণের ডেটার একই নিয়মে পরিষ্কার করে প্রায় ৮০ থেকে ৩০০ শব্দের অংশে ভাগ করা হয়েছে; '

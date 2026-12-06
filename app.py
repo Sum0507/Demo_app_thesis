@@ -1,4 +1,4 @@
-"""BanglaRAiDAR demo: check whether Bangla text (pasted or uploaded) looks AI-generated.
+"""Thesis demo: check whether Bangla text (pasted or uploaded) looks AI-generated.
 
 Run locally:   pip install gradio==6.32.0 -r requirements.txt && python app.py
 On Hugging Face Spaces this file is started automatically.
@@ -33,8 +33,8 @@ from preprocess import BUET_AVAILABLE, clean, text_stats
 
 # ------------------------------------------------------------------ edit these for the public version
 SITE = {
-    'name': 'BanglaRAiDAR',
-    'title': 'Script-Aware AI Text Detection for Bangla',   # thesis title, as on the report's title page
+    'name': 'Paraphrase-Robust Detection of AI-Generated Bangla Text',
+    'title': '',   # the thesis title is the name (renamed 2026-12-05)
     'authors': 'Samira Islam, Jannatun Nur Sumaiya, Mumtahin Zannat Khan',
     'supervisor': 'Dr. Nasima Begum',
     'cosupervisor': 'AL-Amin Sany',

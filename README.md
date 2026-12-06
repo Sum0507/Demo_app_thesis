@@ -11,7 +11,7 @@ pinned: false
 short_description: Detect AI-generated Bangla text
 ---
 
-# BanglaRAiDAR demo
+# Paraphrase-Robust Detection of AI-Generated Bangla Text: demo
 
 Paste Bangla text or upload a PDF, Word or text file. The document is split into passages, every passage is
 scored by the thesis detectors, and the result is shown as a report (with a downloadable PDF), in English or Bangla.

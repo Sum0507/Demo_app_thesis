@@ -72,6 +72,6 @@ ul{{margin:2mm 0 0;padding-left:5mm;font-size:9.5pt}} .small{{font-size:8.5pt;co
 <p class="small"><b>{t(lang, 'r_disclaimer')}</b></p>
 </body></html>"""
     _purge()
-    out = OUT_DIR / f'BanglaRAiDAR-report-{uuid.uuid4().hex[:8]}.pdf'
+    out = OUT_DIR / f'ai-text-report-{uuid.uuid4().hex[:8]}.pdf'
     HTML(string=doc).write_pdf(out)
     return str(out)
