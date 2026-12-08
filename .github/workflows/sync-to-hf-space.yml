@@ -25,7 +25,7 @@ jobs:
         run: |
           python -c "
           from huggingface_hub import upload_folder
-          upload_folder(folder_path='.', repo_id='Sumu05/BanglaRAiDAR', repo_type='space',
+          upload_folder(folder_path='.', repo_id='Sumu05/Paraphrase-Robust-Bangla-AI-Detection', repo_type='space',
                         commit_message='Sync from GitHub ${{ github.sha }}',
                         ignore_patterns=['.git/*', '.github/*', '.gitignore', 'tools/*', '__pycache__/*', '*/__pycache__/*', 'demo-app/*'])
           "

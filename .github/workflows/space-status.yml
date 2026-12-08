@@ -14,15 +14,15 @@ jobs:
           python -c "
           from huggingface_hub import HfApi
           api = HfApi()
-          print('RUNTIME', api.get_space_runtime('Sumu05/BanglaRAiDAR').stage)
-          for c in api.list_repo_commits('Sumu05/BanglaRAiDAR', repo_type='space')[:8]:
+          print('RUNTIME', api.get_space_runtime('Sumu05/Paraphrase-Robust-Bangla-AI-Detection').stage)
+          for c in api.list_repo_commits('Sumu05/Paraphrase-Robust-Bangla-AI-Detection', repo_type='space')[:8]:
               print('COMMIT', c.created_at, c.title)
               try:
-                  for f in api.list_repo_tree('Sumu05/BanglaRAiDAR', repo_type='space', path_in_repo='models/banglabert', revision=c.commit_id):
+                  for f in api.list_repo_tree('Sumu05/Paraphrase-Robust-Bangla-AI-Detection', repo_type='space', path_in_repo='models/banglabert', revision=c.commit_id):
                       print('   TREE', f.path, getattr(f, 'size', ''))
               except Exception as e:
                   print('   TREE?', e)
-          info = api.space_info('Sumu05/BanglaRAiDAR', files_metadata=True)
+          info = api.space_info('Sumu05/Paraphrase-Robust-Bangla-AI-Detection', files_metadata=True)
           for s in info.siblings:
               if s.rfilename.startswith('models/'):
                   print('FILE', s.rfilename, s.size)
@@ -32,10 +32,10 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           curl -sN --max-time 25 -H "Authorization: Bearer $HF_TOKEN" \
-            https://huggingface.co/api/spaces/Sumu05/BanglaRAiDAR/logs/run | grep -v '^$' | tail -60 || true
+            https://huggingface.co/api/spaces/Sumu05/Paraphrase-Robust-Bangla-AI-Detection/logs/run | grep -v '^$' | tail -60 || true
       - name: Detectors offered by the live app
         run: |
-          curl -s --max-time 60 https://sumu05-banglaraidar.hf.space/config | python -c "
+          curl -s --max-time 60 https://sumu05-paraphrase-robust-bangla-ai-detection.hf.space/config | python -c "
           import json,sys
           c=json.load(sys.stdin)
           for comp in c.get('components',[]):
@@ -45,4 +45,4 @@ jobs:
           " || echo "DROPDOWN check failed"
       - name: Comparison table on the live Results page
         run: |
-          curl -s --max-time 60 https://sumu05-banglaraidar.hf.space/config | grep -o 'Difference on paraphrases[^<]*</b></td><td class=\\"num\\"><b>[^<]*' | head -1 || echo "TABLE check failed"
+          curl -s --max-time 60 https://sumu05-paraphrase-robust-bangla-ai-detection.hf.space/config | grep -o 'Difference on paraphrases[^<]*</b></td><td class=\\"num\\"><b>[^<]*' | head -1 || echo "TABLE check failed"
