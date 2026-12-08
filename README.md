@@ -1,5 +1,5 @@
 ---
-title: BAID (Bangla AI-text Detection
+title: Paraphrase-Robust Bangla AI-Text Detection
 emoji: 🔎
 colorFrom: blue
 colorTo: indigo

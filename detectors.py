@@ -165,7 +165,7 @@ class CharCNNDetector(Detector):
     """Track B: character-level CNN trained from zero (no pretrained model, about 288K parameters, 1 MB).
     Same network as scratch_model.py in the Track B repository."""
     track = 'Track B'
-    family = 'Char-CNN (from scratch)'
+    family = 'Character-level CNN'
 
     def __init__(self, path):
         import torch
@@ -193,7 +193,7 @@ class CharCNNDetector(Detector):
         self.model.load_state_dict(ck['state']); self.model.eval()
         meta = _read_json(Path(path).with_suffix('.json'))
         self.key = meta.get('key', Path(path).stem)
-        self.name = meta.get('name', 'Char-CNN from scratch')
+        self.name = meta.get('name', 'Char-CNN (1 MB, no pretraining)')
         self.order = meta.get('order', 40)
         self.note = meta.get('note', ck.get('note', ''))
 

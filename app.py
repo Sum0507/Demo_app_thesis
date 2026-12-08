@@ -238,7 +238,7 @@ def HTML(value='', **kw):
 
 L0 = 'en'
 # delete_cache: Gradio's own copies of uploads and reports are removed after 30 minutes
-with gr.Blocks(title=f'{SITE["name"]}: {t(L0, "tagline")}', delete_cache=(600, 1800)) as demo:
+with gr.Blocks(title=SITE['name'], delete_cache=(600, 1800)) as demo:
     lang = gr.State(L0)
     mode = gr.State('paste')
     result_state = gr.State(None)

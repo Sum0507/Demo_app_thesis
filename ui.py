@@ -309,7 +309,7 @@ E = html.escape
 from i18n import num, t  # noqa: E402
 
 FAMILY = {'Classical ML (lightweight)': 'fam_classic', 'Transformer': 'fam_tr', 'Rewrite-based': 'fam_rw',
-          'Char-CNN (from scratch)': 'fam_cnn'}
+          'Character-level CNN': 'fam_cnn'}
 TRACK = {'Track A': 'track_a', 'Track B': 'track_b'}
 
 
